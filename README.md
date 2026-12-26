@@ -158,3 +158,7 @@ Dos datos de este README salieron de revisiones puntuales que no están en los s
 curvas oficiales (257 de 269) y los totales si se incluyera Singapur.
 
 Datos: [FastF1](https://docs.fastf1.dev/). Proyecto de estudiante, sin relación con la Fórmula 1.
+
+## Licencia
+
+[MIT](LICENSE) para el código y los textos. Los datos de la F1 no son míos y no están cubiertos.

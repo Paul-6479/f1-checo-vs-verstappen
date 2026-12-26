@@ -51,4 +51,4 @@ Nada de dashboards ni páginas web.
 3. [x] Separar curvas y rectas
 4. [x] Repetir en 5 carreras y luego en toda la temporada
 5. [x] Gráfica final y conclusión
-6. [ ] README (listo) y subir a GitHub (pendiente, decide Paul)
+6. [x] README y subir a GitHub (público, licencia MIT)
