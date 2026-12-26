@@ -5,13 +5,13 @@ en las curvas o en las rectas?
 
 ## Conclusión
 
-En 2022, Pérez fue, en promedio, 0,3 segundos más lento que Verstappen en las clasificaciones.
+En 2022, Pérez fue, en promedio, 0.3 segundos más lento que Verstappen en las clasificaciones.
 Perdió tiempo en las rectas. En las curvas también sumó tiempo perdido, pero ese dato no es firme.
 Analicé 15 carreras, pero con esta telemetría no puedo determinar dónde perdió más: el resultado depende de cómo se defina "curva" y de cómo se
 alineen los datos de los dos autos.
 
 La diferencia total coincidió con la oficial en las 15 carreras. Al revisar por sectores, dos
-superaron mi límite de 0,1 s: Miami (0,183 s) y Japón (0,106 s). Algunas decisiones se tomaron
+superaron mi límite de 0.1 s: Miami (0.183 s) y Japón (0.106 s). Algunas decisiones se tomaron
 después de ver resultados: descarté Singapur porque la pista se estaba secando y las vueltas no eran
 comparables, y agregué la segunda forma de separar las curvas cuando ya conocía el resultado de la
 primera. Por eso presento las dos. También descarté Austria al revisar el proyecto ya publicado,
@@ -53,7 +53,25 @@ según cómo se midan:
 | B, distancia calculada | +0.088 a +0.319 | +0.019 a +0.207 |
 | B, GPS | −0.076 a +0.343 | +0.037 a +0.315 |
 
+- **La alineación parece explicar buena parte del desacuerdo entre A y B.** En curvas, la separación
+  entre las dos formas baja de 1.569 s con distancia calculada a 0.117 s con GPS. Es un indicio, no una
+  prueba: en B con GPS también cambia quién marca las curvas (otros 4 pilotos en lugar de Verstappen),
+  así que no se puede atribuir la baja solo a la alineación.
 - **Monza es la excepción clara:** perdió 0.900 s, la mayor parte en rectas con las dos formas.
+
+### Por qué A y B no coinciden
+
+A y B no coinciden porque definen "curva" de dos maneras distintas. A se fija en el pedal: si los dos
+pilotos van a fondo y sin frenar, es recta; si uno o los dos no van a fondo, es curva. B se fija en la
+forma de la pista: si el trazado gira lo suficiente, es curva, sin importar qué hagan los pilotos.
+
+Por ejemplo, si los dos toman a fondo una curva rápida, A la cuenta como recta y B como curva. Al
+frenar al final de una recta pasa lo contrario: A la cuenta como curva y B como recta. El tiempo
+perdido es el mismo, solo cambia de columna. Ninguna es la correcta: A describe mejor lo que hace el
+piloto y B, cómo es la pista.
+
+Pero la definición no parece ser toda la explicación: al alinear los autos por GPS, los totales de A y
+B casi coinciden, así que parte del desacuerdo podría venir de la distancia calculada.
 
 ## Cómo se hizo
 
@@ -161,7 +179,7 @@ salgan los resultados: FastF1 usa la copia de respaldo o lo ya descargado.
 | `robustez.py` | Pone a prueba la conclusión: sin Monza, azar, GPS y sectores |
 | `resultados_2022.csv` | Una fila por carrera, con el motivo si se descartó |
 | `grafica_final.png` | Curvas y rectas por carrera, con las dos formas |
-| `comparacion.png` | Ejemplo de una sola carrera: México 2021 (no entra en la conclusión) |
+| `comparacion.png` | Ejemplo de una sola carrera: Monza 2022, donde Pérez perdió 0.900 s. Arriba, la velocidad de los dos; abajo, el tiempo que va perdiendo. Lo sombreado son las rectas según la forma B |
 | `*_primeras_5.*` | Prueba con las primeras 5 carreras |
 
 ### Columnas de `resultados_2022.csv`

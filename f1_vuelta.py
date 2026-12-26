@@ -13,7 +13,7 @@ import numpy as np                 # hace los cálculos
 import pandas as pd                # tablas de datos
 
 # ---------- LO ÚNICO QUE NECESITAS CAMBIAR ----------
-ANIO, CARRERA, SESION = 2021, "Mexico", "Q"   # Q = clasificación, R = carrera
+ANIO, CARRERA, SESION = 2022, "Monza", "Q"   # Q = clasificación, R = carrera
 PILOTO_A, PILOTO_B = "VER", "PER"            # Verstappen contra Pérez (si sube, pierde PER)
 
 # Forma A, por acelerador: "recta" = a fondo y sin freno. Todo lo demás es "curva".

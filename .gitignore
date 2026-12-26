@@ -4,3 +4,5 @@ cache/
 .venv/
 __pycache__/
 .DS_Store
+# Configuración personal del editor
+.vscode/
