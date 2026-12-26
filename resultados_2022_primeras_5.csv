@@ -1,0 +1,6 @@
+ronda,carrera,parte,oficial,calculada,curvas,rectas,km_curva,km_recta,curvas_forma,rectas_forma,km_curva_forma,km_recta_forma,curvas_criterio_VER,rectas_criterio_VER,curvas_criterio_PER,rectas_criterio_PER,motivo_descarte
+1,Bahrain Grand Prix,Q3,0.240,0.240,0.202,0.038,1.713,3.635,0.228,0.012,2.232,3.116,0.180,0.060,0.208,0.032,
+2,Saudi Arabian Grand Prix,Q3,-0.261,-0.261,-0.344,0.083,1.461,4.621,-0.214,-0.047,3.038,3.044,-0.373,0.112,-0.340,0.079,
+3,Australian Grand Prix,Q3,0.086,0.086,-0.042,0.128,1.348,3.870,0.126,-0.040,2.465,2.752,-0.073,0.159,-0.040,0.126,
+4,Emilia Romagna Grand Prix,,,,,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
+5,Miami Grand Prix,Q3,0.045,0.045,0.154,-0.109,1.835,3.478,0.171,-0.126,2.447,2.867,0.163,-0.118,0.219,-0.174,

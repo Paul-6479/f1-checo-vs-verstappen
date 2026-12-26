@@ -14,8 +14,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from f1_vuelta import ANIO, PILOTO_A, PILOTO_B, TOLERANCIA, analizar, preparar_cache
+from f1_vuelta import PILOTO_A, PILOTO_B, RADIO_CURVA, TOLERANCIA, analizar, preparar_cache
 
+ANIO = 2022   # temporada del proyecto (no depende de la carrera elegida en f1_vuelta.py)
 LLANTAS_LLUVIA = ["INTERMEDIATE", "WET"]
 MARGEN_CLIMA = pd.Timedelta(minutes=2)   # el clima se mide ~1 vez por minuto, así que damos margen
 
@@ -46,6 +47,7 @@ def analizar_carrera(ronda, nombre):
     """Analiza una clasificación y devuelve su fila para la tabla."""
     fila = {"ronda": ronda, "carrera": nombre, "parte": "", "oficial": np.nan, "calculada": np.nan,
             "curvas": np.nan, "rectas": np.nan, "km_curva": np.nan, "km_recta": np.nan,
+            "curvas_forma": np.nan, "rectas_forma": np.nan, "km_curva_forma": np.nan, "km_recta_forma": np.nan,
             "curvas_criterio_VER": np.nan, "rectas_criterio_VER": np.nan,
             "curvas_criterio_PER": np.nan, "rectas_criterio_PER": np.nan, "motivo_descarte": ""}
     try:
@@ -60,7 +62,8 @@ def analizar_carrera(ronda, nombre):
         fila["motivo_descarte"] = f"sin datos: {type(error).__name__}: {error}"
         return fila
 
-    fila.update({k: r[k] for k in ("parte", "oficial", "calculada", "curvas", "rectas", "km_curva", "km_recta")})
+    fila.update({k: r[k] for k in ("parte", "oficial", "calculada", "curvas", "rectas", "km_curva", "km_recta",
+                                 "curvas_forma", "rectas_forma", "km_curva_forma", "km_recta_forma")})
     fila["curvas_criterio_VER"], fila["rectas_criterio_VER"] = r["sensibilidad"]["A"]
     fila["curvas_criterio_PER"], fila["rectas_criterio_PER"] = r["sensibilidad"]["B"]
 
@@ -77,48 +80,37 @@ def analizar_carrera(ronda, nombre):
 
 
 def grafica(validas, archivo="grafica_final.png"):
-    """Barras por carrera: lo que pierde PER en curvas y en rectas, más el promedio."""
+    """Barras por carrera con las dos formas de separar curvas y rectas, lado a lado."""
     azul, naranja, tinta, tinta_suave = "#2a78d6", "#eb6834", "#0b0b0b", "#52514e"
-    fig, (g1, g2) = plt.subplots(1, 2, figsize=(13, 8.5), width_ratios=[3, 1.1], facecolor="#fcfcfb")
-
-    # Izquierda: una pareja de barras por carrera (la primera carrera arriba)
-    y = np.arange(len(validas))[::-1]
+    fig, ejes = plt.subplots(1, 2, figsize=(13, 8.5), sharex=True, sharey=True, facecolor="#fcfcfb")
+    y = np.arange(len(validas))[::-1]   # la primera carrera arriba
     alto = 0.38
-    g1.barh(y + alto / 2, validas["curvas"], height=alto - 0.04, color=azul, label="Curvas")
-    g1.barh(y - alto / 2, validas["rectas"], height=alto - 0.04, color=naranja, label="Rectas")
-    etiquetas = [f"{c}  ({p})" for c, p in zip(validas["carrera"].str.replace(" Grand Prix", ""), validas["parte"])]
-    g1.set_yticks(y, etiquetas)
-    g1.set_xlabel(f"Segundos que pierde {PILOTO_B} contra {PILOTO_A}  (negativo = {PILOTO_B} gana)")
-    g1.legend(frameon=False, loc="lower right")
-    g1.set_title("Por carrera", loc="left", color=tinta_suave)
-
-    # Derecha: promedio por carrera, con su número escrito
-    prom = [validas["curvas"].mean(), validas["rectas"].mean()]
-    barras = g2.bar([0, 1], prom, color=[azul, naranja], width=0.6)
-    g2.set_xticks([0, 1], ["Curvas", "Rectas"])
-    for barra, valor in zip(barras, prom):
-        g2.text(barra.get_x() + barra.get_width() / 2, valor, f"{valor:+.3f} s",
-                ha="center", va="bottom" if valor >= 0 else "top", color=tinta)
-    g2.set_ylabel("Segundos por carrera (promedio)")
-    g2.set_title(f"Promedio ({len(validas)} carreras)", loc="left", color=tinta_suave)
-
-    # Ejes discretos: sin marco de arriba/derecha, cuadrícula tenue, línea del cero marcada
-    for g, eje in ((g1, "x"), (g2, "y")):
+    for g, titulo, fin in ((ejes[0], "A. Por acelerador", ""), (ejes[1], "B. Por forma de la pista", "_forma")):
+        curvas, rectas = validas[f"curvas{fin}"], validas[f"rectas{fin}"]
+        g.barh(y + alto / 2, curvas, height=alto - 0.04, color=azul, label="Curvas")
+        g.barh(y - alto / 2, rectas, height=alto - 0.04, color=naranja, label="Rectas")
+        g.set_title(f"{titulo}\nTotal: curvas {curvas.sum():+.2f} s, rectas {rectas.sum():+.2f} s",
+                    loc="left", color=tinta, fontsize=12)
+        g.set_xlabel(f"Segundos que pierde {PILOTO_B}  (negativo = {PILOTO_B} gana)")
+        g.axvline(0, color=tinta_suave, linewidth=1)
+        # Ejes discretos: sin marco de arriba/derecha y cuadrícula tenue
         g.set_facecolor("#fcfcfb")
         for lado in ("top", "right"):
             g.spines[lado].set_visible(False)
-        g.grid(axis=eje, color="#e6e5e0", linewidth=0.8)
+        g.grid(axis="x", color="#e6e5e0", linewidth=0.8)
         g.set_axisbelow(True)
         g.tick_params(colors=tinta_suave, length=0)
-    g1.axvline(0, color=tinta_suave, linewidth=1)
-    g2.axhline(0, color=tinta_suave, linewidth=1)
+    etiquetas = [f"{c}  ({p})" for c, p in zip(validas["carrera"].str.replace(" Grand Prix", ""), validas["parte"])]
+    ejes[0].set_yticks(y, etiquetas)
+    ejes[1].legend(frameon=False, loc="lower right")
 
-    fig.suptitle(f"Clasificaciones {ANIO}: ¿dónde perdía tiempo {PILOTO_B} contra {PILOTO_A}?",
-                 x=0.02, ha="left", fontsize=15, weight="bold", color=tinta)
-    fig.text(0.02, 0.01, "Recta = los dos pilotos con acelerador ≥99 % y sin freno; todo lo demás es curva. "
+    fig.suptitle(f"Clasificaciones {ANIO}: dónde perdía tiempo {PILOTO_B} contra {PILOTO_A} "
+                 "depende de qué se llame curva", x=0.02, ha="left", fontsize=15, weight="bold", color=tinta)
+    fig.text(0.02, 0.01, "A: recta = los dos con acelerador ≥99 % y sin freno.   "
+             f"B: curva = donde la pista gira con radio menor a {RADIO_CURVA} m.   "
              "Mejor vuelta de cada uno en la última parte de la clasificación en común.",
              fontsize=9, color=tinta_suave)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.96))
+    fig.tight_layout(rect=(0, 0.03, 1, 0.97))
     fig.savefig(archivo, dpi=150)
     print(f"Gráfica guardada en {archivo}")
 
@@ -134,31 +126,34 @@ def main():
         fila = analizar_carrera(int(evento["RoundNumber"]), evento["EventName"])
         filas.append(fila)
         estado = f"DESCARTADA ({fila['motivo_descarte']})" if fila["motivo_descarte"] else \
-            f"{fila['parte']}  total {fila['calculada']:+.3f}  curvas {fila['curvas']:+.3f}  rectas {fila['rectas']:+.3f}"
+            f"{fila['parte']}  total {fila['calculada']:+.3f}  A: curvas {fila['curvas']:+.3f} rectas {fila['rectas']:+.3f}" \
+            f"  B: curvas {fila['curvas_forma']:+.3f} rectas {fila['rectas_forma']:+.3f}"
         print(f"{fila['ronda']:2d} {fila['carrera']:<28} {estado}", flush=True)
 
     tabla = pd.DataFrame(filas)
-    tabla.to_csv(f"resultados_{ANIO}.csv", index=False, float_format="%.3f")
+    # Una corrida parcial usa otro nombre, para no borrar los resultados de toda la temporada
+    parcial = f"_primeras_{cuantas}" if cuantas else ""
+    tabla.to_csv(f"resultados_{ANIO}{parcial}.csv", index=False, float_format="%.3f")
     validas = tabla[tabla["motivo_descarte"] == ""]
-    print(f"\nTabla guardada en resultados_{ANIO}.csv  ({len(validas)} válidas de {len(tabla)})")
+    print(f"\nTabla guardada en resultados_{ANIO}{parcial}.csv  ({len(validas)} válidas de {len(tabla)})")
     if validas.empty:
         return
 
     # Conclusión con números
-    print(f"\nPérdida total de {PILOTO_B} en las {len(validas)} carreras válidas:")
-    print(f"  curvas {validas['curvas'].sum():+.3f} s  |  rectas {validas['rectas'].sum():+.3f} s  |  "
-          f"total {validas['calculada'].sum():+.3f} s")
-    print(f"  por carrera (promedio): curvas {validas['curvas'].mean():+.3f} s, rectas {validas['rectas'].mean():+.3f} s")
-    print(f"  por km de pista: curvas {validas['curvas'].sum() / validas['km_curva'].sum():+.4f} s/km, "
-          f"rectas {validas['rectas'].sum() / validas['km_recta'].sum():+.4f} s/km")
-    mas_rectas = (validas["rectas"] > validas["curvas"]).sum()
-    print(f"  carreras donde perdió más en rectas: {mas_rectas} de {len(validas)}")
+    print(f"\n{PILOTO_B} perdió {validas['calculada'].sum():+.3f} s en las {len(validas)} carreras válidas:")
+    for nombre, fin in (("A. Por acelerador", ""), ("B. Por forma de la pista", "_forma")):
+        curvas, rectas = validas[f"curvas{fin}"], validas[f"rectas{fin}"]
+        print(f"{nombre}:  curvas {curvas.sum():+.3f} s  |  rectas {rectas.sum():+.3f} s")
+        print(f"  por carrera (promedio): curvas {curvas.mean():+.3f} s, rectas {rectas.mean():+.3f} s")
+        print(f"  por km de pista: curvas {curvas.sum() / validas[f'km_curva{fin}'].sum():+.4f} s/km, "
+              f"rectas {rectas.sum() / validas[f'km_recta{fin}'].sum():+.4f} s/km")
+        print(f"  carreras donde perdió más en rectas: {(rectas > curvas).sum()} de {len(validas)}")
     print(f"  carreras con parte distinta de Q3: {(validas['parte'] != 'Q3').sum()}")
-    print("Sensibilidad (¿cambia si las rectas las marca un solo piloto?):")
+    print("Sensibilidad de la forma A (¿cambia si las rectas las marca un solo piloto?):")
     for quien in ("VER", "PER"):
         print(f"  criterio solo {quien}: curvas {validas[f'curvas_criterio_{quien}'].sum():+.3f} s, "
               f"rectas {validas[f'rectas_criterio_{quien}'].sum():+.3f} s")
-    grafica(validas)
+    grafica(validas, f"grafica_final{parcial}.png")
 
 
 if __name__ == "__main__":

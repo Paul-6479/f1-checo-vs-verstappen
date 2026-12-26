@@ -1,23 +1,23 @@
-ronda,carrera,parte,oficial,calculada,curvas,rectas,km_curva,km_recta,curvas_criterio_VER,rectas_criterio_VER,curvas_criterio_PER,rectas_criterio_PER,motivo_descarte
-1,Bahrain Grand Prix,Q3,0.240,0.240,0.202,0.038,1.713,3.635,0.180,0.060,0.208,0.032,
-2,Saudi Arabian Grand Prix,Q3,-0.261,-0.261,-0.344,0.083,1.461,4.621,-0.373,0.112,-0.340,0.079,
-3,Australian Grand Prix,Q3,0.086,0.086,-0.042,0.128,1.348,3.870,-0.073,0.159,-0.040,0.126,
-4,Emilia Romagna Grand Prix,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
-5,Miami Grand Prix,Q3,0.045,0.045,0.154,-0.109,1.835,3.478,0.163,-0.118,0.219,-0.174,
-6,Spanish Grand Prix,Q3,0.347,0.347,0.115,0.232,1.770,2.871,0.054,0.293,0.124,0.223,
-7,Monaco Grand Prix,Q3,-0.037,-0.037,0.195,-0.232,1.582,1.690,0.208,-0.245,0.245,-0.282,
-8,Azerbaijan Grand Prix,Q3,-0.065,-0.065,-0.212,0.147,1.712,4.226,-0.222,0.157,-0.170,0.105,
-9,Canadian Grand Prix,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE y WET en la clasificación
-10,British Grand Prix,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
-11,Austrian Grand Prix,Q3,0.420,0.420,0.339,0.081,1.241,3.049,0.334,0.086,0.294,0.126,
-12,French Grand Prix,Q3,0.159,0.159,0.144,0.015,1.892,3.870,0.125,0.034,0.137,0.022,
-13,Hungarian Grand Prix,Q2,0.813,0.813,0.576,0.237,1.993,2.336,0.531,0.282,0.633,0.180,
-14,Belgian Grand Prix,Q3,0.797,0.797,0.387,0.410,1.867,5.065,0.342,0.455,0.371,0.426,
-15,Dutch Grand Prix,Q3,0.735,0.735,0.215,0.520,1.697,2.520,0.101,0.634,0.302,0.433,
-16,Italian Grand Prix,Q3,0.900,0.900,-0.014,0.914,1.219,4.527,-0.112,1.012,-0.018,0.918,
-17,Singapore Grand Prix,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
-18,Japanese Grand Prix,Q3,0.405,0.405,0.144,0.261,1.967,3.813,0.114,0.291,0.106,0.299,
-19,United States Grand Prix,Q3,0.197,0.197,0.056,0.141,2.125,3.318,0.013,0.184,0.118,0.079,
-20,Mexico City Grand Prix,,,,,,,,,,,,sin datos: ValueError: la telemetría de PER viene vacía (velocidad 0 en toda la vuelta)
-21,São Paulo Grand Prix,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
-22,Abu Dhabi Grand Prix,Q3,0.228,0.228,-0.089,0.317,1.488,3.729,-0.126,0.354,-0.037,0.265,
+ronda,carrera,parte,oficial,calculada,curvas,rectas,km_curva,km_recta,curvas_forma,rectas_forma,km_curva_forma,km_recta_forma,curvas_criterio_VER,rectas_criterio_VER,curvas_criterio_PER,rectas_criterio_PER,motivo_descarte
+1,Bahrain Grand Prix,Q3,0.240,0.240,0.202,0.038,1.713,3.635,0.228,0.012,2.232,3.116,0.180,0.060,0.208,0.032,
+2,Saudi Arabian Grand Prix,Q3,-0.261,-0.261,-0.344,0.083,1.461,4.621,-0.214,-0.047,3.038,3.044,-0.373,0.112,-0.340,0.079,
+3,Australian Grand Prix,Q3,0.086,0.086,-0.042,0.128,1.348,3.870,0.126,-0.040,2.465,2.752,-0.073,0.159,-0.040,0.126,
+4,Emilia Romagna Grand Prix,,,,,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
+5,Miami Grand Prix,Q3,0.045,0.045,0.154,-0.109,1.835,3.478,0.171,-0.126,2.447,2.867,0.163,-0.118,0.219,-0.174,
+6,Spanish Grand Prix,Q3,0.347,0.347,0.115,0.232,1.770,2.871,0.246,0.101,2.462,2.179,0.054,0.293,0.124,0.223,
+7,Monaco Grand Prix,Q3,-0.037,-0.037,0.195,-0.232,1.582,1.690,0.023,-0.060,2.214,1.058,0.208,-0.245,0.245,-0.282,
+8,Azerbaijan Grand Prix,Q3,-0.065,-0.065,-0.212,0.147,1.712,4.226,-0.192,0.127,1.753,4.184,-0.222,0.157,-0.170,0.105,
+9,Canadian Grand Prix,,,,,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE y WET en la clasificación
+10,British Grand Prix,,,,,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
+11,Austrian Grand Prix,Q3,0.420,0.420,0.339,0.081,1.241,3.049,0.426,-0.006,1.546,2.744,0.334,0.086,0.294,0.126,
+12,French Grand Prix,Q3,0.159,0.159,0.144,0.015,1.892,3.870,0.139,0.020,2.705,3.057,0.125,0.034,0.137,0.022,
+13,Hungarian Grand Prix,Q2,0.813,0.813,0.576,0.237,1.993,2.336,0.670,0.143,2.448,1.881,0.531,0.282,0.633,0.180,
+14,Belgian Grand Prix,Q3,0.797,0.797,0.387,0.410,1.867,5.065,0.531,0.266,3.053,3.879,0.342,0.455,0.371,0.426,
+15,Dutch Grand Prix,Q3,0.735,0.735,0.215,0.520,1.697,2.520,0.460,0.275,2.377,1.841,0.101,0.634,0.302,0.433,
+16,Italian Grand Prix,Q3,0.900,0.900,-0.014,0.914,1.219,4.527,0.225,0.675,1.731,4.015,-0.112,1.012,-0.018,0.918,
+17,Singapore Grand Prix,,,,,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
+18,Japanese Grand Prix,Q3,0.405,0.405,0.144,0.261,1.967,3.813,0.326,0.079,3.275,2.505,0.114,0.291,0.106,0.299,
+19,United States Grand Prix,Q3,0.197,0.197,0.056,0.141,2.125,3.318,0.126,0.071,2.985,2.457,0.013,0.184,0.118,0.079,
+20,Mexico City Grand Prix,,,,,,,,,,,,,,,,sin datos: ValueError: la telemetría de PER viene vacía (velocidad 0 en toda la vuelta)
+21,São Paulo Grand Prix,,,,,,,,,,,,,,,,lluvia: usaron llantas INTERMEDIATE en la clasificación
+22,Abu Dhabi Grand Prix,Q3,0.228,0.228,-0.089,0.317,1.488,3.729,0.191,0.037,2.314,2.904,-0.126,0.354,-0.037,0.265,

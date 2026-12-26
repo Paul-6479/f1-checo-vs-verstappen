@@ -3,37 +3,58 @@
 En las clasificaciones de 2022, ¿Pérez (PER) perdía más tiempo contra Verstappen (VER)
 en las curvas o en las rectas?
 
-## Respuesta corta
+## Conclusión
 
-**En total perdió más en las rectas, pero la ventaja no es concluyente.** En 16 carreras
-válidas perdió 5.009 s: 3.183 s en rectas (64 %) y 1.826 s en curvas (36 %).
+En 2022, Pérez fue, en promedio, 0,3 segundos más lento que Verstappen en las clasificaciones.
+Perdió tiempo tanto en las curvas como en las rectas. Analicé 16 carreras, pero con esta telemetría
+no puedo determinar dónde perdió más: el resultado depende de cómo se defina "curva" y de cómo se
+alineen los datos de los dos autos.
+
+La diferencia total coincidió con la oficial en las 16 carreras. Al revisar por sectores, dos
+superaron mi límite de 0,1 s: Miami (0,183 s) y Japón (0,106 s). Algunas decisiones se tomaron
+después de ver resultados: descarté Singapur porque la pista se estaba secando y las vueltas no eran
+comparables, y agregué la segunda forma de separar las curvas cuando ya conocía el resultado de la
+primera. Por eso presento las dos.
+
+El análisis mide al auto y al piloto juntos, así que no puedo afirmar que la diferencia sea culpa
+del piloto. Tampoco sé si los dos autos tenían la misma configuración y las mismas mejoras en cada
+carrera. Además, cuatro carreras pesan mucho: Italia, Hungría, Bélgica y Países Bajos suman el 65 %
+del tiempo perdido.
+
+## Resultados
+
+Pérez perdió 5.009 s en total en las 16 carreras válidas (0.313 s por carrera). Así se reparten
+según cómo se midan:
 
 ![Gráfica final](grafica_final.png)
 
-| | Curvas | Rectas |
-|---|---|---|
-| Total de 16 carreras | +1.826 s | +3.183 s |
-| Promedio por carrera | +0.114 s | +0.199 s |
-| Carrera típica (mediana) | +0.144 s | +0.144 s |
-| Por km de pista | +0.068 s/km | +0.056 s/km |
-| Total sin Monza | +1.840 s | +2.269 s |
+| Forma de separar | Alineando los autos por | Curvas | Rectas | Pesa más |
+|---|---|---|---|---|
+| A. Acelerador | distancia calculada | +1.826 s | +3.183 s | Rectas |
+| A. Acelerador | GPS | +2.011 s | +2.998 s | Rectas |
+| B. Forma de la pista | distancia calculada | +3.482 s | +1.527 s | Curvas |
+| B. Forma de la pista | GPS | +2.295 s | +2.714 s | Casi empate |
 
-Por qué no es concluyente:
-
-- **Monza pesa mucho.** Ahí perdió 0.914 s en rectas. Sin esa carrera la ventaja baja de
-  1.36 s a 0.43 s.
-- **La carrera típica sale empatada**, y perdió más en rectas en 10 de 16.
-- **Hay más recta que curva.** Por kilómetro perdió un poco más en las curvas.
-- **Puede ser casualidad.** Rectas menos curvas da +0.085 s por carrera, con un rango del 95 %
-  de −0.073 a +0.256 s. Ese rango incluye el cero.
+- **En las cuatro cuentas la ventaja puede ser casualidad.** El rango del 95 % de "rectas menos
+  curvas" incluye el cero en todas. La más cercana a ser firme es B con distancia calculada
+  (−0.233 a +0.003 s por carrera).
+- **Lo que sí es firme:** Pérez fue más lento en 13 de 16 carreras, y perdió tiempo tanto en curvas
+  como en rectas en las cuatro cuentas.
+- **Monza es la excepción clara:** perdió 0.900 s, la mayor parte en rectas con las dos formas.
 
 ## Cómo se hizo
 
 1. Se toma la mejor vuelta de cada piloto en la última parte de la clasificación (Q3, Q2 o Q1)
    en la que ambos tienen tiempo. Solo Hungría usa Q2; las demás usan Q3.
 2. Se ponen las dos vueltas sobre los mismos puntos de la pista y se restan los tiempos.
-3. **Recta** = los dos con el acelerador al 99 % o más y sin frenar. **Curva** = todo lo demás,
-   incluidas la frenada y la salida.
+3. La diferencia se reparte de dos formas:
+   - **A. Por acelerador:** recta = los dos con el acelerador al 99 % o más y sin frenar. Curva =
+     todo lo demás, incluidas la frenada y la salida.
+   - **B. Por forma de la pista:** curva = donde el trazado gira con un radio menor a 400 m, según
+     el GPS. Recta = todo lo demás, incluida la frenada en línea recta. De las 269 curvas numeradas
+     oficiales, 257 caen en zona de curva y las demás quedan a 55 m o menos de una.
+
+El límite de 400 m se fijó antes de ver los resultados.
 
 Una carrera solo cuenta si la diferencia calculada queda a menos de 0.1 s de la oficial y si
 curvas + rectas da el total.
@@ -58,19 +79,29 @@ Las dos mejores vueltas fueron con llantas de seco y sin lluvia, así que merece
 - **La diferencia mide el momento, no el manejo.** Pérez sale 1.961 s más rápido, sobre todo porque
   su vuelta se hizo con la pista más seca.
 
-Dejarla fuera no cambia qué pesa más. Si se incluyera, las rectas ganarían por más: +2.857 s
-contra +0.191 s en curvas.
+Con la forma A, incluirla no cambia qué pesa más: las rectas ganarían por más, +2.857 s contra
++0.191 s en curvas.
 
 ## Limitaciones
 
 - **El dato de una sola carrera es poco confiable.** La distancia se calcula a partir de la
-  velocidad. Al alinear los autos por GPS, las curvas de cada carrera cambian 0.182 s (mediana), y
-  los dos métodos solo coinciden en qué pesa más en 10 de 16. El total de la temporada sí se
-  mantiene: +2.011 s en curvas y +2.998 s en rectas.
+  velocidad. Al alinear por GPS, lo perdido en curvas cambia unos 0.18 s por carrera (mediana) con
+  las dos formas, y solo en 10 de 16 carreras se mantiene qué pesa más.
+- **Los límites de cada curva importan mucho.** Ahí los autos frenan o aceleran fuerte, y mover el
+  límite unos metros cambia el reparto. Con GPS, la forma B da de 1.835 s (radio de 200 m) a
+  3.749 s (800 m) en curvas.
+- **El GPS usa pilotos neutrales en la forma B.** Si las curvas se marcan con el GPS de VER o de PER,
+  el ruido de ese GPS sesga el resultado. Por eso se marcan con otros 4 pilotos y se promedia.
+- **Dos carreras fallan a media vuelta.** Al final de los sectores 1 y 2 el error típico es de
+  0.024 s, pero Miami y Japón pasan de 0.1 s. Se quedaron en el análisis porque sin ellas cada forma
+  apunta a lo mismo: A da 1.528 s en curvas y 3.031 s en rectas; B, 2.985 s y 1.574 s.
+- **Son pocas carreras.** Con 16 solo se detectarían con confianza ventajas de unos 0.2 s por
+  carrera o más. Que no se vea una diferencia no prueba que no exista.
+- **Se usa una sola vuelta por piloto.** Un error pequeño cuenta como si fuera su ritmo normal.
 - **Perder en la recta no siempre es culpa de la recta.** Quien sale más lento de una curva
   arrastra esa desventaja por toda la recta. También influyen el alerón y el rebufo, que no se
   midieron.
-- Las curvas que se hacen a fondo cuentan como recta.
+- En la forma A, las curvas que se hacen a fondo cuentan como recta.
 - La diferencia total cuadra casi por construcción, porque FastF1 estima los puntos de salida y
   meta. Esa comprobación detecta datos rotos, no errores en el reparto entre curvas y rectas.
 - El plan original era 2023, pero esos datos piden una cuenta de F1.
@@ -81,11 +112,49 @@ contra +0.191 s en curvas.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python f1_vuelta.py    # una carrera (Monza)   -> comparacion.png
-python temporada.py    # toda la temporada     -> resultados_2022.csv y grafica_final.png
-python robustez.py     # qué tan firme es la conclusión
+python f1_vuelta.py      # una carrera
+python temporada.py      # toda la temporada 2022
+python temporada.py 5    # solo las primeras 5 carreras
+python robustez.py       # qué tan firme es la conclusión (después de temporada.py)
 ```
 
-La primera vez descarga los datos en `cache/`; después es más rápido.
+Probado con Python 3.12. La primera vez descarga los datos en `cache/` y tarda unos minutos.
+
+Para ver otra carrera, cambia `ANIO`, `CARRERA`, `PILOTO_A` y `PILOTO_B` al inicio de
+`f1_vuelta.py`. Ojo: `temporada.py` y `robustez.py` también usan esos dos pilotos, pero su año está
+aparte, en `temporada.py`. Sin cuenta de F1 pude descargar 2021 y 2022, pero no 2023.
+
+Si aparecen avisos de `No F1 account credentials` o `429 Too Many Requests`, no son graves mientras
+salgan los resultados: FastF1 usa la copia de respaldo o lo ya descargado.
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `f1_vuelta.py` | Analiza una carrera. Tiene los cálculos que usan los demás |
+| `temporada.py` | Repite el análisis en toda la temporada y descarta carreras |
+| `robustez.py` | Pone a prueba la conclusión: sin Monza, azar, GPS y sectores |
+| `resultados_2022.csv` | Una fila por carrera, con el motivo si se descartó |
+| `grafica_final.png` | Curvas y rectas por carrera, con las dos formas |
+| `comparacion.png` | Ejemplo de una sola carrera: México 2021 (no entra en la conclusión) |
+| `*_primeras_5.*` | Prueba con las primeras 5 carreras |
+
+### Columnas de `resultados_2022.csv`
+
+Los tiempos son segundos que pierde Pérez; si son negativos, Pérez fue más rápido.
+
+| Columna | Significado |
+|---|---|
+| `ronda`, `carrera` | Número y nombre de la carrera |
+| `parte` | Parte de la clasificación que se comparó (Q1, Q2 o Q3) |
+| `oficial`, `calculada` | Diferencia según los tiempos oficiales y según el programa |
+| `curvas`, `rectas` | Reparto con la forma A |
+| `curvas_forma`, `rectas_forma` | Reparto con la forma B |
+| `km_curva`, `km_recta`, `km_curva_forma`, `km_recta_forma` | Kilómetros de cada zona, en cada forma |
+| `*_criterio_VER`, `*_criterio_PER` | Forma A usando el acelerador de un solo piloto |
+| `motivo_descarte` | Por qué no cuenta la carrera; vacío si es válida |
+
+Dos datos de este README salieron de revisiones puntuales que no están en los scripts: el conteo de
+curvas oficiales (257 de 269) y los totales si se incluyera Singapur.
 
 Datos: [FastF1](https://docs.fastf1.dev/). Proyecto de estudiante, sin relación con la Fórmula 1.

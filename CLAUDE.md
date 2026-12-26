@@ -25,16 +25,21 @@ Nada de dashboards ni páginas web.
 - Punto de partida: `f1_vuelta.py` (compara la mejor vuelta de dos pilotos).
   Ya probado con datos reales. `temporada.py` lo repite en todas las carreras y
   `robustez.py` revisa qué tan firme es la conclusión.
-- Decisiones tomadas: recta = los dos con acelerador ≥99 % y sin freno; se compara
+- Decisiones tomadas: se reportan dos formas de separar. A: recta = los dos con
+  acelerador ≥99 % y sin freno. B: curva = radio de giro menor a 400 m. Se compara
   la última parte de la clasificación en común; se descarta la carrera si alguno usó
   llantas de lluvia en la clasificación. Por eso Singapur queda fuera: la pista se
   estaba secando y las vueltas no son comparables (detalle en el README).
 - Los datos descargados van en `cache/`. No subir `cache/` ni `.venv/` a GitHub.
 - La distancia se calcula a partir de la velocidad, así que es aproximada.
+- Conclusión: no se puede decir si pesan más curvas o rectas; depende de la forma de
+  separar y de alinear los autos (tabla en el README).
 
 ## Comprobaciones obligatorias
 - La diferencia calculada debe parecerse a la oficial. Si se separan más de
   0.1 s, avísame y no uses esa carrera hasta entender por qué.
+- El total cuadra casi por construcción. La prueba exigente son los sectores
+  (`robustez.py`): Miami y Japón pasan de 0.1 s; se dejaron y está en el README.
 - La suma de curvas + rectas debe dar la diferencia total.
 - Compara vueltas de la misma parte de la clasificación (Q1, Q2 o Q3):
   la pista cambia y compararlas mezcladas sería injusto.
