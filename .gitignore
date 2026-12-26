@@ -1,0 +1,6 @@
+# Datos descargados de la F1 (se vuelven a bajar solos)
+cache/
+# Entorno de Python
+.venv/
+__pycache__/
+.DS_Store
