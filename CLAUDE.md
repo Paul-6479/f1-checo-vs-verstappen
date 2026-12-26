@@ -26,7 +26,9 @@ Nada de dashboards ni páginas web.
   Ya probado con datos reales. `temporada.py` lo repite en todas las carreras y
   `robustez.py` revisa qué tan firme es la conclusión.
 - Decisiones tomadas: recta = los dos con acelerador ≥99 % y sin freno; se compara
-  la última parte de la clasificación en común.
+  la última parte de la clasificación en común; se descarta la carrera si alguno usó
+  llantas de lluvia en la clasificación. Por eso Singapur queda fuera: la pista se
+  estaba secando y las vueltas no son comparables (detalle en el README).
 - Los datos descargados van en `cache/`. No subir `cache/` ni `.venv/` a GitHub.
 - La distancia se calcula a partir de la velocidad, así que es aproximada.
 

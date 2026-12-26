@@ -45,9 +45,21 @@ curvas + rectas da el total.
 | Emilia Romaña, Canadá, Gran Bretaña, Singapur, São Paulo | Usaron llantas de lluvia en la clasificación |
 | Ciudad de México | La telemetría de Pérez viene vacía |
 
-Singapur se decidió en seco, pero con la pista secándose: quien pasaba más tarde tenía ventaja.
-Pérez fue 1.961 s más rápido ahí. Si se incluyera, el total sería +0.191 s en curvas y +2.857 s
-en rectas.
+### Por qué Singapur queda fuera
+
+Es la única descartada en la que las dos mejores vueltas fueron con llantas de seco, así que
+merece explicación:
+
+- **La pista se estaba secando.** Q1 y Q2 se corrieron con intermedias y Q3 con blandas. En Q3,
+  Pérez bajó de 1:53.755 a 1:51.747 y luego a 1:49.434: unos 2 s por intento.
+- **Las vueltas no son comparables.** La mejor de Verstappen (1:51.395) es de su penúltimo intento.
+  En el último iba más rápido que Pérez en los dos primeros sectores (70.226 s contra 70.395 s),
+  pero perdió casi 4 s en el tercero y no mejoró.
+- **La diferencia mide el momento, no el manejo.** Pérez sale 1.961 s más rápido, sobre todo porque
+  su vuelta se hizo con la pista más seca.
+
+Dejarla fuera no cambia qué pesa más. Si se incluyera, las rectas ganarían por más: +2.857 s
+contra +0.191 s en curvas.
 
 ## Limitaciones
 
