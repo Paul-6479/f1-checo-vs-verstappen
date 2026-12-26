@@ -47,8 +47,8 @@ curvas + rectas da el total.
 
 ### Por qué Singapur queda fuera
 
-Es la única descartada en la que las dos mejores vueltas fueron con llantas de seco, así que
-merece explicación:
+Las dos mejores vueltas fueron con llantas de seco y sin lluvia, así que merece explicación.
+(En São Paulo también usaron llantas de seco, pero el sensor marcó lluvia durante las vueltas.)
 
 - **La pista se estaba secando.** Q1 y Q2 se corrieron con intermedias y Q3 con blandas. En Q3,
   Pérez bajó de 1:53.755 a 1:51.747 y luego a 1:49.434: unos 2 s por intento.
