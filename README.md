@@ -53,10 +53,6 @@ según cómo se midan:
 | B, distancia calculada | +0.088 a +0.319 | +0.019 a +0.207 |
 | B, GPS | −0.076 a +0.343 | +0.037 a +0.315 |
 
-- **La alineación parece explicar buena parte del desacuerdo entre A y B.** En curvas, la separación
-  entre las dos formas baja de 1.569 s con distancia calculada a 0.117 s con GPS. Es un indicio, no una
-  prueba: en B con GPS también cambia quién marca las curvas (otros 4 pilotos en lugar de Verstappen),
-  así que no se puede atribuir la baja solo a la alineación.
 - **Monza es la excepción clara:** perdió 0.900 s, la mayor parte en rectas con las dos formas.
 
 ### Por qué A y B no coinciden
@@ -70,8 +66,9 @@ frenar al final de una recta pasa lo contrario: A la cuenta como curva y B como 
 perdido es el mismo, solo cambia de columna. Ninguna es la correcta: A describe mejor lo que hace el
 piloto y B, cómo es la pista.
 
-Pero la definición no parece ser toda la explicación: al alinear los autos por GPS, los totales de A y
-B casi coinciden, así que parte del desacuerdo podría venir de la distancia calculada.
+Pero la definición no parece ser toda la explicación: al alinear los autos por GPS, la separación entre
+A y B en curvas baja de 1.569 s a 0.117 s. Parte del desacuerdo podría venir de la distancia calculada,
+aunque no es una prueba, porque en B con GPS también cambia quién marca las curvas.
 
 ## Cómo se hizo
 
