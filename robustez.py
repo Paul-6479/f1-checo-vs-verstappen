@@ -89,6 +89,11 @@ def error_sectores(vuelta_a, vuelta_b, a, b):
     return errores
 
 
+def rango(valores, sorteos):
+    """Rango del 95 % del promedio por carrera. Si incluye el 0, puede ser casualidad."""
+    return np.percentile(np.asarray(valores)[sorteos].mean(axis=1), [2.5, 97.5])
+
+
 def main():
     tabla = pd.read_csv(f"resultados_{ANIO}.csv")
     validas = tabla[tabla["motivo_descarte"].isna()].reset_index(drop=True)
@@ -99,7 +104,7 @@ def main():
     filas, sectores = [], []
     for ronda in validas["ronda"]:
         sesion = fastf1.get_session(ANIO, int(ronda), "Q")
-        sesion.load(weather=False, messages=False)
+        sesion.load(weather=False, messages=True)   # los mensajes marcan las vueltas anuladas
         parte, vuelta_a, vuelta_b = vueltas_misma_parte(sesion, PILOTO_A, PILOTO_B)
         a, b = datos_vuelta(vuelta_a), datos_vuelta(vuelta_b)
         sectores.append(error_sectores(vuelta_a, vuelta_b, a, b))
@@ -127,13 +132,16 @@ def main():
 
     azar = np.random.default_rng(0)   # semilla fija: siempre da el mismo resultado
     sorteos = azar.integers(0, len(validas), (20000, len(validas)))
+    bajo, alto = rango(validas["calculada"], sorteos)
+    print(f"Pierde en total, por carrera: {validas['calculada'].mean():+.3f} s  (rango del 95 %: {bajo:+.3f} a {alto:+.3f}), "
+          f"más lento en {(validas['calculada'] > 0).sum()} de {len(validas)}")
     for nombre, fin in (("A. Por acelerador", ""), ("B. Por forma de la pista", "_forma")):
         curvas, rectas = validas[f"curvas{fin}"], validas[f"rectas{fin}"]
         print(f"\n{nombre} ({len(validas)} carreras):  curvas {curvas.sum():+.3f} s, rectas {rectas.sum():+.3f} s")
         print(f"  Carrera típica (mediana):  curvas {curvas.median():+.3f} s, rectas {rectas.median():+.3f} s")
 
         for que, valores in (("curvas", curvas), ("rectas", rectas)):
-            bajo, alto = np.percentile(valores.to_numpy()[sorteos].mean(axis=1), [2.5, 97.5])
+            bajo, alto = rango(valores, sorteos)
             print(f"  Pierde en {que}, por carrera: {valores.mean():+.3f} s  (rango del 95 %: {bajo:+.3f} a {alto:+.3f})")
         print(f"  Sin las que fallan en sectores:  curvas {curvas[~fallan].sum():+.3f} s, "
               f"rectas {rectas[~fallan].sum():+.3f} s")
@@ -145,14 +153,17 @@ def main():
         # Prueba 2: se inventan 20 000 temporadas sorteando estas mismas carreras (con repetición)
         # y se mira cuánto varía la ventaja de las rectas. Si el rango incluye 0, puede ser casualidad.
         ventaja = (rectas - curvas).to_numpy()
-        bajo, alto = np.percentile(ventaja[sorteos].mean(axis=1), [2.5, 97.5])
+        bajo, alto = rango(ventaja, sorteos)
         print(f"  Rectas menos curvas, por carrera: {ventaja.mean():+.3f} s  (rango del 95 %: {bajo:+.3f} a {alto:+.3f})")
 
         ventaja_gps = (gps[f"rectas{fin}"] - gps[f"curvas{fin}"]).to_numpy()
-        bajo_gps, alto_gps = np.percentile(ventaja_gps[sorteos].mean(axis=1), [2.5, 97.5])
+        bajo_gps, alto_gps = rango(ventaja_gps, sorteos)
         curvas_gps, rectas_gps = gps[f"curvas{fin}"], gps[f"rectas{fin}"]
         print(f"  Alineado por GPS:  curvas {curvas_gps.sum():+.3f} s, rectas {rectas_gps.sum():+.3f} s  "
               f"(rectas menos curvas: {bajo_gps:+.3f} a {alto_gps:+.3f} por carrera)")
+        for que, valores in (("curvas", curvas_gps), ("rectas", rectas_gps)):
+            bajo, alto = rango(valores, sorteos)
+            print(f"  Por GPS pierde en {que}, por carrera: {valores.mean():+.3f} s  (rango del 95 %: {bajo:+.3f} a {alto:+.3f})")
         print(f"  Cambio típico por carrera al usar GPS: {(curvas_gps - curvas).abs().median():.3f} s")
         mismo = ((rectas_gps > curvas_gps) == (rectas > curvas)).sum()
         print(f"  Carreras donde los dos métodos coinciden en qué pesa más: {mismo} de {len(validas)}")

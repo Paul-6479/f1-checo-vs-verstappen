@@ -6,40 +6,53 @@ en las curvas o en las rectas?
 ## Conclusión
 
 En 2022, Pérez fue, en promedio, 0,3 segundos más lento que Verstappen en las clasificaciones.
-Perdió tiempo tanto en las curvas como en las rectas. Analicé 16 carreras, pero con esta telemetría
-no puedo determinar dónde perdió más: el resultado depende de cómo se defina "curva" y de cómo se
+Perdió tiempo en las rectas. En las curvas también sumó tiempo perdido, pero ese dato no es firme.
+Analicé 15 carreras, pero con esta telemetría no puedo determinar dónde perdió más: el resultado depende de cómo se defina "curva" y de cómo se
 alineen los datos de los dos autos.
 
-La diferencia total coincidió con la oficial en las 16 carreras. Al revisar por sectores, dos
+La diferencia total coincidió con la oficial en las 15 carreras. Al revisar por sectores, dos
 superaron mi límite de 0,1 s: Miami (0,183 s) y Japón (0,106 s). Algunas decisiones se tomaron
 después de ver resultados: descarté Singapur porque la pista se estaba secando y las vueltas no eran
 comparables, y agregué la segunda forma de separar las curvas cuando ya conocía el resultado de la
-primera. Por eso presento las dos.
+primera. Por eso presento las dos. También descarté Austria al revisar el proyecto ya publicado,
+porque los comisarios anularon todos los tiempos de Q3 de Pérez.
 
 El análisis mide al auto y al piloto juntos, así que no puedo afirmar que la diferencia sea culpa
 del piloto. Tampoco sé si los dos autos tenían la misma configuración y las mismas mejoras en cada
-carrera. Además, cuatro carreras pesan mucho: Italia, Hungría, Bélgica y Países Bajos suman el 65 %
+carrera. Además, cuatro carreras pesan mucho: Italia, Hungría, Bélgica y Países Bajos suman el 71 %
 del tiempo perdido.
 
 ## Resultados
 
-Pérez perdió 5.009 s en total en las 16 carreras válidas (0.313 s por carrera). Así se reparten
+Pérez perdió 4.589 s en total en las 15 carreras válidas (0.306 s por carrera) y fue más lento en 12
+de ellas. Así se reparten
 según cómo se midan:
 
 ![Gráfica final](grafica_final.png)
 
 | Forma de separar | Alineando los autos por | Curvas | Rectas | Pesa más |
 |---|---|---|---|---|
-| A. Acelerador | distancia calculada | +1.826 s | +3.183 s | Rectas |
-| A. Acelerador | GPS | +2.011 s | +2.998 s | Rectas |
-| B. Forma de la pista | distancia calculada | +3.482 s | +1.527 s | Curvas |
-| B. Forma de la pista | GPS | +2.295 s | +2.714 s | Casi empate |
+| A. Acelerador | distancia calculada | +1.487 s | +3.102 s | Rectas |
+| A. Acelerador | GPS | +1.846 s | +2.743 s | Rectas |
+| B. Forma de la pista | distancia calculada | +3.056 s | +1.533 s | Curvas |
+| B. Forma de la pista | GPS | +1.963 s | +2.626 s | Rectas, por poco |
 
 - **En las cuatro cuentas la ventaja puede ser casualidad.** El rango del 95 % de "rectas menos
   curvas" incluye el cero en todas. La más cercana a ser firme es B con distancia calculada
-  (−0.233 a +0.003 s por carrera).
-- **Lo que sí es firme:** Pérez fue más lento en 13 de 16 carreras, y perdió tiempo tanto en curvas
-  como en rectas en las cuatro cuentas.
+  (−0.214 a +0.025 s por carrera).
+- **Lo que sí es firme** (el rango del 95 % no incluye el cero en ninguna de las cuatro cuentas):
+  - Pérez fue más lento en total: 0.306 s por carrera, con un rango de 0.136 a 0.485 s. El total es
+    el mismo en las cuatro cuentas.
+  - Pérez perdió tiempo en las rectas: entre 0.102 y 0.207 s por carrera, según la cuenta. Eso no
+    significa que perdiera más ahí que en las curvas.
+
+| Rango del 95 %, segundos por carrera | Curvas | Rectas |
+|---|---|---|
+| A, distancia calculada | −0.010 a +0.211 | +0.081 a +0.348 |
+| A, GPS | −0.044 a +0.295 | +0.064 a +0.309 |
+| B, distancia calculada | +0.088 a +0.319 | +0.019 a +0.207 |
+| B, GPS | −0.076 a +0.343 | +0.037 a +0.315 |
+
 - **Monza es la excepción clara:** perdió 0.900 s, la mayor parte en rectas con las dos formas.
 
 ## Cómo se hizo
@@ -51,8 +64,8 @@ según cómo se midan:
    - **A. Por acelerador:** recta = los dos con el acelerador al 99 % o más y sin frenar. Curva =
      todo lo demás, incluidas la frenada y la salida.
    - **B. Por forma de la pista:** curva = donde el trazado gira con un radio menor a 400 m, según
-     el GPS. Recta = todo lo demás, incluida la frenada en línea recta. De las 269 curvas numeradas
-     oficiales, 257 caen en zona de curva y las demás quedan a 55 m o menos de una.
+     el GPS. Recta = todo lo demás, incluida la frenada en línea recta. De las 259 curvas numeradas
+     oficiales, 247 caen en zona de curva y las demás quedan a 55 m o menos de una.
 
 El límite de 400 m se fijó antes de ver los resultados.
 
@@ -65,6 +78,18 @@ curvas + rectas da el total.
 |---|---|
 | Emilia Romaña, Canadá, Gran Bretaña, Singapur, São Paulo | Usaron llantas de lluvia en la clasificación |
 | Ciudad de México | La telemetría de Pérez viene vacía |
+| Austria | Los comisarios anularon todos los tiempos de Q3 de Pérez |
+
+### Vueltas anuladas
+
+Los tres scripts leen los mensajes de dirección de carrera (`messages=True`), y así no eligen
+las vueltas anuladas durante la sesión. La anulación de Austria se decidió después y **no sale en esos
+mensajes**, así que está escrita a mano en `temporada.py`. Se nota en los resultados oficiales: Pérez
+aparece sin tiempo en Q3 y en el puesto 13.
+
+Hay más vueltas anuladas de los dos pilotos (Emilia Romaña, Miami, España, Mónaco, Canadá, Hungría y
+Abu Dabi), pero ninguna era la que se compara. En las 15 carreras válidas, la mejor vuelta de cada uno
+coincide con su tiempo oficial.
 
 ### Por qué Singapur queda fuera
 
@@ -79,24 +104,24 @@ Las dos mejores vueltas fueron con llantas de seco y sin lluvia, así que merece
 - **La diferencia mide el momento, no el manejo.** Pérez sale 1.961 s más rápido, sobre todo porque
   su vuelta se hizo con la pista más seca.
 
-Con la forma A, incluirla no cambia qué pesa más: las rectas ganarían por más, +2.857 s contra
-+0.191 s en curvas.
+Con la forma A, incluirla no cambia qué pesa más: las rectas ganarían por más, +2.776 s contra
+−0.148 s en curvas.
 
 ## Limitaciones
 
 - **El dato de una sola carrera es poco confiable.** La distancia se calcula a partir de la
-  velocidad. Al alinear por GPS, lo perdido en curvas cambia unos 0.18 s por carrera (mediana) con
-  las dos formas, y solo en 10 de 16 carreras se mantiene qué pesa más.
+  velocidad. Al alinear por GPS, lo perdido en curvas cambia unos 0.19 s por carrera (mediana) con
+  las dos formas. Qué pesa más solo se mantiene en 10 de 15 carreras con A y en 9 de 15 con B.
 - **Los límites de cada curva importan mucho.** Ahí los autos frenan o aceleran fuerte, y mover el
-  límite unos metros cambia el reparto. Con GPS, la forma B da de 1.835 s (radio de 200 m) a
-  3.749 s (800 m) en curvas.
+  límite unos metros cambia el reparto. Con GPS, la forma B da de 1.703 s (radio de 200 m) a
+  3.123 s (800 m) en curvas.
 - **El GPS usa pilotos neutrales en la forma B.** Si las curvas se marcan con el GPS de VER o de PER,
   el ruido de ese GPS sesga el resultado. Por eso se marcan con otros 4 pilotos y se promedia.
 - **Dos carreras fallan a media vuelta.** Al final de los sectores 1 y 2 el error típico es de
-  0.024 s, pero Miami y Japón pasan de 0.1 s. Se quedaron en el análisis porque sin ellas cada forma
-  apunta a lo mismo: A da 1.528 s en curvas y 3.031 s en rectas; B, 2.985 s y 1.574 s.
-- **Son pocas carreras.** Con 16 solo se detectarían con confianza ventajas de unos 0.2 s por
-  carrera o más. Que no se vea una diferencia no prueba que no exista.
+  0.027 s, pero Miami y Japón pasan de 0.1 s. Se quedaron en el análisis porque sin ellas cada forma
+  apunta a lo mismo: A da 1.189 s en curvas y 2.950 s en rectas; B, 2.559 s y 1.580 s.
+- **Son pocas carreras.** Con 15 solo se detectarían con confianza ventajas de unos 0.2 a 0.3 s
+  por carrera o más. Que no se vea una diferencia no prueba que no exista.
 - **Se usa una sola vuelta por piloto.** Un error pequeño cuenta como si fuera su ritmo normal.
 - **Perder en la recta no siempre es culpa de la recta.** Quien sale más lento de una curva
   arrastra esa desventaja por toda la recta. También influyen el alerón y el rebufo, que no se
@@ -154,8 +179,9 @@ Los tiempos son segundos que pierde Pérez; si son negativos, Pérez fue más r�
 | `*_criterio_VER`, `*_criterio_PER` | Forma A usando el acelerador de un solo piloto |
 | `motivo_descarte` | Por qué no cuenta la carrera; vacío si es válida |
 
-Dos datos de este README salieron de revisiones puntuales que no están en los scripts: el conteo de
-curvas oficiales (257 de 269) y los totales si se incluyera Singapur.
+Tres datos de este README salieron de revisiones puntuales que no están en los scripts: el conteo de
+curvas oficiales (247 de 259), los totales si se incluyera Singapur y la comparación de cada vuelta con
+su tiempo oficial.
 
 Datos: [FastF1](https://docs.fastf1.dev/). Proyecto de estudiante, sin relación con la Fórmula 1.
 

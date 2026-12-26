@@ -176,7 +176,8 @@ def analizar(sesion, a=PILOTO_A, b=PILOTO_B):
 def main():
     preparar_cache()
     sesion = fastf1.get_session(ANIO, CARRERA, SESION)
-    sesion.load(weather=False, messages=False)
+    # Con los mensajes, FastF1 marca las vueltas anuladas durante la sesión y no las elige
+    sesion.load(weather=False, messages=True)
     r = analizar(sesion)
 
     print(f"Parte de la clasificación usada: {r['parte']} "

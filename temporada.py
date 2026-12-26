@@ -18,6 +18,9 @@ from f1_vuelta import PILOTO_A, PILOTO_B, RADIO_CURVA, TOLERANCIA, analizar, pre
 
 ANIO = 2022   # temporada del proyecto (no depende de la carrera elegida en f1_vuelta.py)
 LLANTAS_LLUVIA = ["INTERMEDIATE", "WET"]
+# Tiempos anulados después de la sesión. No salen en los mensajes de dirección de carrera, así que
+# messages=True no los detecta: en los resultados oficiales Pérez aparece sin tiempo en Q3.
+ANULADAS_DESPUES = {11: "anulada: los comisarios anularon todos los tiempos de Q3 de Pérez"}
 MARGEN_CLIMA = pd.Timedelta(minutes=2)   # el clima se mide ~1 vez por minuto, así que damos margen
 
 
@@ -50,9 +53,13 @@ def analizar_carrera(ronda, nombre):
             "curvas_forma": np.nan, "rectas_forma": np.nan, "km_curva_forma": np.nan, "km_recta_forma": np.nan,
             "curvas_criterio_VER": np.nan, "rectas_criterio_VER": np.nan,
             "curvas_criterio_PER": np.nan, "rectas_criterio_PER": np.nan, "motivo_descarte": ""}
+    if ronda in ANULADAS_DESPUES:
+        fila["motivo_descarte"] = ANULADAS_DESPUES[ronda]
+        return fila
     try:
         sesion = fastf1.get_session(ANIO, ronda, "Q")
-        sesion.load(messages=False)
+        # Con los mensajes, FastF1 marca las vueltas anuladas durante la sesión y no las elige
+        sesion.load(messages=True)
         fila["motivo_descarte"] = motivo_llantas(sesion)
         if fila["motivo_descarte"]:
             return fila

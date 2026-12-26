@@ -30,6 +30,8 @@ Nada de dashboards ni páginas web.
   la última parte de la clasificación en común; se descarta la carrera si alguno usó
   llantas de lluvia en la clasificación. Por eso Singapur queda fuera: la pista se
   estaba secando y las vueltas no son comparables (detalle en el README).
+- Austria se descarta porque los comisarios anularon los tiempos de Q3 de Pérez después de
+  la sesión. `messages=True` no detecta eso: hay que comparar con los tiempos oficiales.
 - Los datos descargados van en `cache/`. No subir `cache/` ni `.venv/` a GitHub.
 - La distancia se calcula a partir de la velocidad, así que es aproximada.
 - Conclusión: no se puede decir si pesan más curvas o rectas; depende de la forma de
